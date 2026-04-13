@@ -8,6 +8,9 @@ dist
 .env
 .env.*
 
+# typescript build cache
+*.tsbuildinfo
+
 # editor
 .vscode
 .idea

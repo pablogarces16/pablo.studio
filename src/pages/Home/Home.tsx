@@ -1,5 +1,5 @@
 import { Container, Text, Button } from "@/components";
-import { ArrowUpRightIcon, PaintBrushIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Link } from "react-router";
 
 interface ExperienceItem {
