@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* --------------------------------------------------------
+   Design System — pablo.studio
+   MCM-inspired tokens registered as Tailwind theme values
+   -------------------------------------------------------- */
+
+@theme {
+  /* — Colors — */
+  --color-bg-base: #FAF8F5;
+  --color-bg-faint: #F5F2ED;
+  --color-bg-subtle: #EBE7E0;
+  --color-bg-heavy: #DDD8D0;
+
+  --color-fg-base: #2C2824;
+  --color-fg-muted: #6B6259;
+
+  --color-border: #DDD8D0;
+
+  --color-accent-rust: #A0522D;
+  --color-accent-rust-subtle: #C4724A;
+
+  --color-accent-olive: #5B6B3C;
+  --color-accent-olive-subtle: #7A8F52;
+
+  /* — Fonts — */
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'SF Mono', SFMono-Regular, ui-monospace, Menlo, monospace;
+
+  /* — Type Scale — */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 3rem;
+
+  /* — Leading — */
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* — Spacing — */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 0.75rem;
+  --spacing-lg: 1rem;
+  --spacing-xl: 1.5rem;
+  --spacing-2xl: 2rem;
+  --spacing-3xl: 3rem;
+  --spacing-4xl: 4rem;
+  --spacing-5xl: 6rem;
+  --spacing-6xl: 8rem;
+
+  /* — Radius — */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* — Transitions — */
+  --transition-fast: 120ms ease;
+  --transition-normal: 200ms ease;
+}
+
+/* --------------------------------------------------------
+   Dark Mode
+   -------------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-base: #1C1917;
+    --color-bg-faint: #231F1C;
+    --color-bg-subtle: #292524;
+    --color-bg-heavy: #44403C;
+
+    --color-fg-base: #EDE8E3;
+    --color-fg-muted: #9A9189;
+
+    --color-border: #44403C;
+
+    --color-accent-rust: #D4845A;
+    --color-accent-rust-subtle: #A0522D;
+
+    --color-accent-olive: #9AB06E;
+    --color-accent-olive-subtle: #5B6B3C;
+  }
+}
+
+[data-theme='dark'] {
+  --color-bg-base: #1C1917;
+  --color-bg-faint: #231F1C;
+  --color-bg-subtle: #292524;
+  --color-bg-heavy: #44403C;
+
+  --color-fg-base: #EDE8E3;
+  --color-fg-muted: #9A9189;
+
+  --color-border: #44403C;
+
+  --color-accent-rust: #D4845A;
+  --color-accent-rust-subtle: #A0522D;
+
+  --color-accent-olive: #9AB06E;
+  --color-accent-olive-subtle: #5B6B3C;
+}
+
+[data-theme='light'] {
+  --color-bg-base: #FAF8F5;
+  --color-bg-faint: #F5F2ED;
+  --color-bg-subtle: #EBE7E0;
+  --color-bg-heavy: #DDD8D0;
+
+  --color-fg-base: #2C2824;
+  --color-fg-muted: #6B6259;
+
+  --color-border: #DDD8D0;
+
+  --color-accent-rust: #A0522D;
+  --color-accent-rust-subtle: #C4724A;
+
+  --color-accent-olive: #5B6B3C;
+  --color-accent-olive-subtle: #7A8F52;
+}
+
+/* --------------------------------------------------------
+   Base
+   -------------------------------------------------------- */
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-serif);
+    color: var(--color-fg-base);
+    background-color: var(--color-bg-base);
+    transition: color 200ms ease, background-color 200ms ease;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  ul, ol {
+    list-style: none;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-rust);
+    color: var(--color-bg-base);
+  }
+}

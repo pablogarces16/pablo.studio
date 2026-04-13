@@ -1,0 +1,19 @@
+# dependencies
+node_modules
+
+# build
+dist
+
+# env
+.env
+.env.*
+
+# editor
+.vscode
+.idea
+*.swp
+*.swo
+.DS_Store
+
+# vercel
+.vercel
