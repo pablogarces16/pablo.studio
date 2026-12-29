@@ -5,7 +5,7 @@
 .say { align-self: center; padding: 3rem clamp(1.5rem, 5vw, 5rem); display: grid; gap: clamp(2rem, 5vh, 3.5rem); justify-items: start; }
 .say h1 { font-size: var(--big); max-width: 8.5em; }
 .scene { position: relative; aspect-ratio: 4 / 5; height: min(100svh, 60rem); max-width: 56vw; overflow: hidden; border-radius: 0 48px 48px 0; background: #4f8f52; }
-.scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.35s; }
+.scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; opacity: 0; transition: opacity 0.35s; }
 .scene video.on { opacity: 1; }
 
 .mood { position: absolute; top: 5.5%; left: 50%; translate: -50% 0; padding: 0.7rem 1.4rem 0.85rem; border-radius: 24px; text-align: center; background: rgb(255 250 240 / 0.62); backdrop-filter: blur(14px) saturate(1.5); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55); }
@@ -13,18 +13,34 @@
 .hearts { display: flex; gap: 5px; margin-top: 4px; }
 .hearts svg { width: 28px; height: 28px; overflow: visible; }
 
-.bubble { position: absolute; left: 57%; top: 57%; translate: -50% -100%; width: max-content; max-width: 15rem; padding: 0.7rem 1.1rem; border-radius: 20px; background: var(--card); font: 700 var(--label)/1.3 'Shantell Sans', cursive; text-align: center; }
-.bubble::after { content: ''; position: absolute; left: 50%; bottom: -9px; margin-left: -10px; border: 10px solid transparent; border-top-color: var(--card); border-bottom: 0; }
+/* landing.ts keeps it over the pet's head; --tail is where the head is along its lower edge */
+.bubble { position: absolute; left: 0; top: 0; width: max-content; max-width: min(20rem, 100% - 24px); padding: 0.7rem 1.1rem; border-radius: 20px; background: var(--card); font: 700 var(--label)/1.3 'Shantell Sans', cursive; text-align: center; text-wrap: balance; will-change: transform; }
+.bubble::after { content: ''; position: absolute; left: var(--tail, 50%); bottom: -9px; margin-left: -10px; border: 10px solid transparent; border-top-color: var(--card); border-bottom: 0; }
 
-.sleep { width: min(100%, 26rem); padding: 1.25rem 1.5rem 1.5rem; border-radius: 32px; background: #c9b8ee; }
-.sleep label { font-size: var(--label); font-weight: 600; }
-.sleep output { display: block; font-size: var(--title); font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; }
-.sleep input { --at: 100%; appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0.25rem 0 0; background: none; cursor: grab; touch-action: pan-y; }
-.sleep input:active { cursor: grabbing; }
-.sleep input::-webkit-slider-runnable-track { height: 18px; border: 2.5px solid var(--ink); border-radius: 9px; background: linear-gradient(90deg, var(--sun) var(--at), var(--card) var(--at)); }
-.sleep input::-moz-range-track { height: 13px; border: 2.5px solid var(--ink); border-radius: 9px; background: linear-gradient(90deg, var(--sun) var(--at), var(--card) var(--at)); }
-.sleep input::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 36px; margin-top: -11.5px; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--card); }
-.sleep input::-moz-range-thumb { width: 31px; height: 31px; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--card); }
+/* the app's own sleep card. All of it can be dragged, not only the handle */
+@property --nudge { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.sleep { --bg: #c7b8f0; --deep: #55429a; --tint: #e4dbfa; --knob: 56px; width: min(100%, 28rem); padding: 1.4rem 1.5rem 1.25rem; border-radius: 32px; background: var(--bg); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.sleep.held, .sleep.held * { cursor: grabbing; }
+.sleep label { display: block; text-wrap: balance; font-size: var(--label); font-weight: 600; line-height: 1.3; cursor: inherit; }
+.sleep label span { font-family: 'Shantell Sans', cursive; font-weight: 700; }
+.now { display: flex; justify-content: space-between; align-items: baseline; margin: 0.9rem 0 0.4rem; font-size: var(--label); font-weight: 600; }
+.now b { font-weight: 600; font-size: var(--title); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.slide { --end: calc(var(--knob) / 2 + (100% - var(--knob)) * var(--v, 0.833) + var(--nudge)); position: relative; }
+.slide input { outline: none; appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 64px; margin: 0; background: none; cursor: inherit; touch-action: pan-y; }
+.sleep:not(.touched) input:focus-visible { outline-color: var(--deep); outline-offset: 0; border-radius: 32px; }
+.slide input::-webkit-slider-runnable-track { height: 24px; border-radius: 12px; background: linear-gradient(90deg, var(--deep) var(--end), var(--tint) var(--end)); }
+.slide input::-moz-range-track { height: 24px; border-radius: 12px; background: linear-gradient(90deg, var(--deep) var(--end), var(--tint) var(--end)); }
+.slide input::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: var(--knob); height: var(--knob); margin-top: -16px; border: 5px solid var(--deep); border-radius: 50%; background: var(--card) var(--arrows) center / 30px no-repeat; transform: translateX(var(--nudge)); }
+.slide input::-moz-range-thumb { box-sizing: border-box; width: var(--knob); height: var(--knob); border: 5px solid var(--deep); border-radius: 50%; background: var(--card) var(--arrows) center / 30px no-repeat; transform: translateX(var(--nudge)); }
+.slide { --arrows: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%2355429a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 9l-6 6 6 6M20 9l6 6-6 6'/%3E%3C/svg%3E"); }
+
+/* shows how, until somebody takes over */
+.hand { position: absolute; left: var(--end); top: 34px; width: 50px; height: 50px; margin-left: -17px; overflow: visible; fill: var(--card); stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; opacity: 0; translate: 0 8px; transition: opacity 0.3s, translate 0.3s; }
+.showing .hand { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .waiting .slide { animation: nudge 1.8s 1s ease-in-out infinite; }
+}
+@keyframes nudge { 0%, 60%, 100% { --nudge: 0px; } 20% { --nudge: -12px; } 40% { --nudge: 6px; } }
 
 .soon { padding: 0.9rem 1.6rem; border-radius: 20px; background: var(--ink); color: var(--pale); font-size: var(--label); font-weight: 600; line-height: 1.3; }
 
@@ -58,7 +74,7 @@ h2 { font-size: var(--title); }
 @media (max-width: 860px) {
   /* like the app: the scene on top, and a sheet over its lower edge */
   .hero { display: block; min-height: 0; }
-  .scene { width: 100%; height: auto; max-width: none; border-radius: 0; }
+  .scene { width: 100%; aspect-ratio: auto; height: min(125vw, 50svh); min-height: 18rem; max-width: none; border-radius: 0; }
   .say { position: relative; margin-top: -32px; padding: 2rem 1.25rem 1rem; border-radius: 32px 32px 0 0; background: var(--page); gap: 1.5rem; }
   .sleep { width: 100%; }
   .soon { width: 100%; text-align: center; }

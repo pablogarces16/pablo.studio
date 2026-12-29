@@ -28,14 +28,17 @@
           <video data-mood="content" src="/tiny-companion/content.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           <video data-mood="tired" src="/tiny-companion/tired.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           <div class="mood"><b id="mood">Thriving</b><span class="hearts" id="hearts" role="img" data-hearts="5"></span></div>
-          <div class="bubble" id="bubble">Everything is working today.</div>
+          <div class="bubble" id="bubble">I feel enormous.</div>
         </div>
         <div class="say">
           <h1>A pet that feels your day</h1>
-          <div class="sleep">
-            <label for="sleep">How did you sleep?</label>
-            <output id="hours" for="sleep">8h 00</output>
-            <input id="sleep" type="range" min="3" max="8" step="0.5" value="8" />
+          <div class="sleep" id="card">
+            <label for="sleep">Drag to see how sleep affects <span>Puddle</span></label>
+            <div class="now" aria-hidden="true"><b id="hours">8h 00</b> asleep</div>
+            <div class="slide">
+              <input id="sleep" type="range" min="3" max="9" step="0.05" value="8" />
+              <svg class="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9.5V4a2 2 0 0 0-4 0v11l-1.76-1.76a2 2 0 0 0-2.83 2.82l3.6 3.6C6.5 21.14 8.2 22 12 22h2a8 8 0 0 0 8-8v-3a2 2 0 0 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z" /><path d="M10 9v3M14 10v2M18 11v1.5" /></svg>
+            </div>
           </div>
           <p class="soon">Coming soon to the App Store</p>
         </div>
