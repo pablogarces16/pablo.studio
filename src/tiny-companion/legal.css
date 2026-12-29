@@ -1,0 +1,17 @@
+@import './base.css';
+
+body { background: var(--card); }
+.top { padding: 1.25rem clamp(1.25rem, 5vw, 5rem); }
+.top a { display: inline-flex; align-items: center; gap: 0.75rem; font-size: var(--label); font-weight: 600; text-decoration: none; }
+.top img { width: 40px; height: 40px; border-radius: 10px; }
+
+.legal { max-width: 42rem; margin: 0 auto; padding: clamp(2rem, 6vw, 5rem) 1.25rem clamp(3rem, 8vw, 6rem); font-weight: 400; }
+.legal h1 { font-size: var(--title); }
+.legal h2 { font-size: 1.5rem; margin: 2.75rem 0 0.75rem; }
+.legal p + p, .legal ul, .legal ol, .legal ul + p, .legal ol + p { margin-top: 1rem; }
+.legal ul, .legal ol { padding-left: 1.4rem; display: grid; gap: 0.5rem; }
+.legal li::marker { color: var(--soft); }
+.legal strong { font-weight: 600; }
+.legal .date { margin-top: 0.75rem; color: var(--soft); }
+.legal .lead { margin: 2rem 0; padding: 1.25rem 1.5rem; border-radius: 24px; background: #cfeade; font-size: var(--label); font-weight: 500; line-height: 1.45; }
+.legal .credit { margin-top: 3rem; color: var(--soft); }

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Tiny Companion: a pet that feels your day</title>
+    <meta name="description" content="An iPhone pet that lives off your real sleep and steps. Coming soon to the App Store." />
+    <link rel="canonical" href="https://pablo.studio/tiny-companion" />
+    <link rel="icon" type="image/png" href="/tiny-companion/icon.png" />
+    <link rel="apple-touch-icon" href="/tiny-companion/icon.png" />
+    <link rel="preload" href="/tiny-companion/fredoka.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pablo.studio/tiny-companion" />
+    <meta property="og:title" content="Tiny Companion" />
+    <meta property="og:description" content="A pet that feels your day." />
+    <meta property="og:image" content="https://pablo.studio/tiny-companion/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" src="/src/tiny-companion/landing.ts"></script>
+    <link rel="stylesheet" href="/src/tiny-companion/landing.css" />
+  </head>
+  <body>
+    <main>
+      <div class="hero">
+        <div class="scene">
+          <video class="on" data-mood="thriving" src="/tiny-companion/thriving.mp4" poster="/tiny-companion/thriving.webp" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <video data-mood="content" src="/tiny-companion/content.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <video data-mood="tired" src="/tiny-companion/tired.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <div class="mood"><b id="mood">Thriving</b><span class="hearts" id="hearts" role="img" data-hearts="5"></span></div>
+          <div class="bubble" id="bubble">Everything is working today.</div>
+        </div>
+        <div class="say">
+          <h1>A pet that feels your day</h1>
+          <div class="sleep">
+            <label for="sleep">How did you sleep?</label>
+            <output id="hours" for="sleep">8h 00</output>
+            <input id="sleep" type="range" min="3" max="8" step="0.5" value="8" />
+          </div>
+          <p class="soon">Coming soon to the App Store</p>
+        </div>
+      </div>
+
+      <section class="widget">
+        <h2><span>Nothing to feed. </span><span>Nothing to log. </span><span>Always on your Home Screen.</span></h2>
+        <div class="screen" role="img" aria-label="The Tiny Companion widget on a Home Screen: Puddle the pond sheep by the campfire, four and a half hearts, content, 6 hours 45 asleep, 3,849 steps">
+          <div class="card" aria-hidden="true">
+            <img src="/tiny-companion/place-camp.webp" alt="" width="720" height="900" loading="lazy" />
+            <div><strong>Puddle</strong><span class="hearts" data-hearts="4.5"></span>Content<br />6h 45 asleep<br />3,849 steps</div>
+          </div>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </section>
+
+      <section class="pets">
+        <h2>Choose your pet</h2>
+        <ul>
+          <li><img src="/tiny-companion/pond-sheep.webp" alt="" loading="lazy" />Pond sheep</li>
+          <li><img src="/tiny-companion/clover-bunny.webp" alt="" loading="lazy" />Clover bunny</li>
+          <li><img src="/tiny-companion/quilt-bear.webp" alt="" loading="lazy" />Quilt bear</li>
+          <li><img src="/tiny-companion/crab-cake.webp" alt="" loading="lazy" />Crab cake</li>
+        </ul>
+      </section>
+
+      <section class="places">
+        <h2>Seven places to live</h2>
+        <ul tabindex="0" aria-label="Places">
+          <li><img src="/tiny-companion/place-camp.webp" alt="The pond sheep on a blanket by a campfire" width="720" height="900" loading="lazy" />Campfire</li>
+          <li><img src="/tiny-companion/place-garden.webp" alt="The clover bunny waving outside a flowerpot house" width="720" height="900" loading="lazy" />Flowerpot garden</li>
+          <li><img src="/tiny-companion/place-tide.webp" alt="The crab cake jumping on a beach towel by a lighthouse" width="720" height="900" loading="lazy" />Low tide</li>
+          <li><img src="/tiny-companion/place-spring.webp" alt="The quilt bear by a hot spring on a snowy night" width="720" height="900" loading="lazy" />Hot spring</li>
+          <li><img src="/tiny-companion/place-laundry.webp" alt="The clover bunny in a pink laundromat" width="720" height="900" loading="lazy" />Laundromat</li>
+          <li><img src="/tiny-companion/place-train.webp" alt="The quilt bear in a sleeper train at dusk" width="720" height="900" loading="lazy" />Sleeper train</li>
+          <li><img src="/tiny-companion/place-moon.webp" alt="The pond sheep on the moon, with Earth in the sky" width="720" height="900" loading="lazy" />Little moon</li>
+        </ul>
+      </section>
+
+      <section class="private">
+        <h2>Your health data stays on your iPhone</h2>
+        <a href="/tiny-companion/privacy">Privacy policy</a>
+      </section>
+    </main>
+    <footer class="foot">
+      <a class="home" href="/tiny-companion"><img src="/tiny-companion/icon.png" alt="" width="40" height="40" />Tiny Companion</a>
+      <a href="/tiny-companion/privacy">Privacy</a>
+      <a href="/tiny-companion/terms">Terms</a>
+      <a href="mailto:pablogarcesee@gmail.com">Contact</a>
+    </footer>
+  </body>
+</html>

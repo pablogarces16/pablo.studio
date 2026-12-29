@@ -3,11 +3,24 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath, URL } from 'url'
 
+const page = (path: string) => fileURLToPath(new URL(path, import.meta.url))
+
 export default defineConfig({
   plugins: [tailwindcss(), react()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  build: {
+    rollupOptions: {
+      // Tiny Companion's pages are plain HTML, apart from the portfolio app
+      input: {
+        main: page('./index.html'),
+        tinyCompanion: page('./tiny-companion/index.html'),
+        tinyCompanionPrivacy: page('./tiny-companion/privacy/index.html'),
+        tinyCompanionTerms: page('./tiny-companion/terms/index.html'),
+      },
     },
   },
 })
