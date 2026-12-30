@@ -31,4 +31,8 @@ img, video { display: block; max-width: 100%; }
 .foot a:hover { text-decoration: underline; }
 .foot .home { display: flex; align-items: center; gap: 0.75rem; font-size: var(--label); font-weight: 600; margin-right: auto; }
 .foot .home img { width: 40px; height: 40px; border-radius: 10px; }
+.foot .by { display: flex; align-items: center; gap: 0.75rem; }
+.foot .by:hover { text-decoration: none; }
+.foot .by img { width: 40px; height: 40px; border-radius: 50%; }
+@media (max-width: 860px) { .foot .by { order: 1; flex-basis: 100%; } }
 @media (max-width: 640px) { .foot .home { flex-basis: 100%; } }
