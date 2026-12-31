@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>A button for you · Tiny Wellbeings</title>
+    <meta name="description" content="A friend found %name% and got you one too." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href="/wellbeings/icon.png" />
+    <link rel="apple-touch-icon" href="/wellbeings/icon.png" />
+    <link rel="preload" href="/wellbeings/fredoka.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tiny Wellbeings" />
+    <meta property="og:title" content="A button for you" />
+    <meta property="og:description" content="A friend found %name% and got you one too." />
+    <meta property="og:url" content="https://pablo.studio/wellbeings/button/%id%" />
+    <meta property="og:image" content="https://pablo.studio/wellbeings/buttons/%id%.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" src="/src/wellbeings/friend.ts"></script>
+    <link rel="stylesheet" href="/src/wellbeings/friend.css" />
+  </head>
+  <body data-kind="button" style="--tint: #8fd0a8">
+    <main>
+      <div class="scene">
+        <p class="bubble">I found one<br /> for you too.</p>
+        <img class="pet small" src="/wellbeings/hi/pond-sheep.webp" alt="" width="720" height="720" />
+        <img class="find" src="/wellbeings/buttons/%id%.webp" alt="A button: %name%" width="256" height="256" fetchpriority="high" />
+      </div>
+      <div class="sheet">
+        <h1>A friend sent you %name%</h1>
+        <p>%how%</p>
+        <a class="go" id="get" href="%store%">%get%</a>
+      </div>
+    </main>
+  </body>
+</html>

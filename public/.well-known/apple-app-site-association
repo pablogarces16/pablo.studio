@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "9AWGJJBWJQ.studio.pablo.tinycompanion"
+        ],
+        "components": [
+          {
+            "/": "/wellbeings/button/?*",
+            "comment": "A button from a friend goes into the boat"
+          }
+        ]
+      }
+    ]
+  }
+}
