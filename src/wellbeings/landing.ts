@@ -78,7 +78,7 @@ cut.height = soft.height = PET.h * SHARP
 let from: HTMLVideoElement | HTMLImageElement | null = null, seen = true, step = stepAt(Number(slider.value)), drawn = ''
 let size: { W: number; H: number; k: number; left: number; up: number; top: number } | null = null
 function measure() {
-  const W = scene.clientWidth, H = scene.clientHeight, k = Math.max(W / WIDE, (1.15 * H) / TALL), d = Math.min(2, devicePixelRatio || 1) // the same as for the still in landing.css
+  const W = scene.clientWidth, H = scene.clientHeight, k = Math.max(W / WIDE, (Number(getComputedStyle(scene).getPropertyValue('--zoom')) * H) / TALL), d = Math.min(2, devicePixelRatio || 1) // the same as for the still in landing.css
   stage.width = Math.round(W * d)
   stage.height = Math.round(H * d)
   drawn = ''
