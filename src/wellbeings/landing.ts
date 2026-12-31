@@ -32,7 +32,7 @@ document.querySelectorAll<HTMLElement>('.hearts').forEach(setHearts)
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const slider = get<HTMLInputElement>('sleep'), card = get('card'), value = get('hours'), mood = get('mood'), row = get('hearts'), bubble = get('bubble')
-const scene = document.querySelector<HTMLElement>('.scene')!, slide = slider.parentElement!
+const scene = document.querySelector<HTMLElement>('.scene')!, slide = slider.parentElement!, panel = row.parentElement!
 const films = [...document.querySelectorAll<HTMLVideoElement>('.scene video')]
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const MIN = Number(slider.min), MAX = Number(slider.max)
@@ -74,24 +74,24 @@ function show() {
 }
 
 // ---------- the bubble stays over the pet's head ----------
-let size: { w: number; h: number; W: number; H: number } | null = null
+let size: { w: number; h: number; W: number; H: number; up: number; top: number } | null = null
 let x = 0, y = 0, before = 0
 new ResizeObserver(() => (size = null)).observe(scene)
 document.fonts.ready.then(() => (size = null))
 function follow(now: number) {
   requestAnimationFrame(follow)
   const jump = !before || calm.matches
-  size ??= { w: bubble.offsetWidth, h: bubble.offsetHeight, W: scene.clientWidth, H: scene.clientHeight }
-  const { w, h, W, H } = size
-  const path = heads[film.dataset.mood as Mood] as [number, number][], [hx, hy] = path[Math.min(path.length - 1, Math.floor(film.currentTime * 12))]!
+  size ??= { w: bubble.offsetWidth, h: bubble.offsetHeight, W: scene.clientWidth, H: scene.clientHeight, up: parseFloat(getComputedStyle(film).objectPosition.split(' ')[1]!) || 0, top: panel.offsetTop + panel.offsetHeight + 8 }
+  const { w, h, W, H, up, top } = size
+  const path = heads[film.dataset.mood as Mood] as [number, number][], [hx, hy] = path[Math.min(path.length - 1, Math.floor(film.currentTime * 24))]!
   const fw = Math.max(W, H * 0.8), fh = fw * 1.25 // the film fills the scene, cut as in landing.css
-  const tx = (W - fw) * 0.5 + hx * fw, ty = (H - fh) * 0.75 + hy * fh
+  const tx = (W - fw) * 0.5 + hx * fw, ty = up + hy * fh
   const k = jump ? 1 : 1 - Math.exp(-Math.min(100, now - before) / 70)
   before = now
   x += (tx - x) * k
   y += (ty - y) * k
   const left = Math.max(12, Math.min(W - w - 12, x - w / 2))
-  bubble.style.transform = `translate(${left.toFixed(1)}px, ${(y - h - 18).toFixed(1)}px)`
+  bubble.style.transform = `translate(${left.toFixed(1)}px, ${Math.max(top, y - h - 18).toFixed(1)}px)`
   bubble.style.setProperty('--tail', `${Math.max(26, Math.min(w - 26, x - left)).toFixed(1)}px`)
 }
 requestAnimationFrame(follow)

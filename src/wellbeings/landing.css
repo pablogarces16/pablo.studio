@@ -5,7 +5,7 @@
 .say { align-self: center; padding: 3rem clamp(1.5rem, 5vw, 5rem); display: grid; gap: clamp(2rem, 5vh, 3.5rem); justify-items: start; }
 .say h1 { font-size: var(--big); max-width: 8.5em; }
 .scene { position: relative; aspect-ratio: 4 / 5; height: min(100svh, 60rem); max-width: 56vw; overflow: hidden; border-radius: 0 48px 48px 0; background: #4f8f52; }
-.scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; opacity: 0; transition: opacity 0.35s; }
+.scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--up, 0px); opacity: 0; transition: opacity 0.35s; }
 .scene video.on { opacity: 1; }
 
 .mood { position: absolute; top: 5.5%; left: 50%; translate: -50% 0; padding: 0.7rem 1.4rem 0.85rem; border-radius: 24px; text-align: center; background: rgb(255 250 240 / 0.62); backdrop-filter: blur(14px) saturate(1.5); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55); }
@@ -55,42 +55,48 @@
 
 /* ---------- the rest ---------- */
 section { padding: clamp(4.5rem, 10vw, 9rem) clamp(1.25rem, 5vw, 5rem); }
-h2 { font-size: var(--title); }
+/* section titles are said by the pet, in its own letters */
+.says { display: flex; align-items: center; gap: 1.5rem; font: 700 var(--title)/1.2 'Shantell Sans', cursive; letter-spacing: 0; }
+.says img { flex: none; width: clamp(4rem, 7vw, 6rem); height: auto; border-radius: 50%; }
+.says span { position: relative; padding: 0.55em 0.8em; border-radius: 28px; background: var(--card); }
+.says span::before { content: ''; position: absolute; right: 100%; top: 50%; margin: -12px -1px 0 0; border: 12px solid transparent; border-right-color: var(--card); border-left: 0; }
 
 .widget { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2.5rem, 6vw, 6rem); background: #a6dac8; }
-.widget h2 span { display: block; }
 .screen { justify-self: center; width: min(100%, 30rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 .screen i { aspect-ratio: 1; border-radius: 26%; background: rgb(255 255 255 / 0.4); }
-.card { grid-column: 1 / -1; display: grid; grid-template-columns: 47% 1fr; aspect-ratio: 800 / 375; border-radius: 32px; overflow: hidden; background: var(--card); box-shadow: 0 18px 40px -18px rgb(20 60 50 / 0.45); }
-.card img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 84%; }
-.card div { align-self: center; padding: 0 6%; line-height: 1.4; }
-.card strong { display: block; font: 700 1.75rem/1.2 'Shantell Sans', cursive; }
-.card .hearts { gap: 3px; margin: 2px 0 6px; }
-.card .hearts svg { width: 22px; height: 22px; }
+.card { grid-column: 1 / -1; container-type: inline-size; display: grid; grid-template-columns: 47% 1fr; aspect-ratio: 800 / 375; border-radius: 32px; overflow: hidden; background: var(--card); box-shadow: 0 18px 40px -18px rgb(20 60 50 / 0.45); }
+.card img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+/* as big as in the app: parts of the widget's width */
+.card div { align-self: center; padding: 0 4.5cqw; line-height: 1; }
+.card strong { display: block; font: 700 7.5cqw/1.15 'Shantell Sans', cursive; }
+.card .hearts { gap: 1.2cqw; margin: 1cqw 0 2cqw; }
+.card .hearts svg { width: 5.6cqw; height: 5.6cqw; }
+.card .trail { display: block; width: 100%; overflow: visible; }
+.card p { display: flex; align-items: center; gap: 1.6cqw; margin-top: 2cqw; font-weight: 600; font-size: 4.6cqw; white-space: nowrap; }
+.card .shoe { flex: none; width: 6.4cqw; height: 6.4cqw; }
+.screen b { grid-column: 1 / -1; margin-top: -0.9rem; text-align: center; font-weight: 500; }
 
-.pets h2, .places h2 { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-.pets ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.75rem, 1.6vw, 1.5rem); }
+.pets .says { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.pets ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(0.75rem, 1.6vw, 1.5rem); }
 .pets li { padding: 1.75rem 1rem 1.5rem; border-radius: 32px; background: var(--card); text-align: center; font-size: var(--label); font-weight: 600; line-height: 1.3; }
-.pets img { height: clamp(7.5rem, 15vw, 13rem); width: 100%; object-fit: contain; margin-bottom: 1.25rem; }
-
-.places { background: var(--night); color: var(--pale); padding-inline: 0; }
-.places h2 { padding-inline: clamp(1.25rem, 5vw, 5rem); }
-.places ul { list-style: none; display: flex; gap: clamp(0.75rem, 1.6vw, 1.5rem); overflow-x: auto; scroll-snap-type: x proximity; padding: 0 clamp(1.25rem, 5vw, 5rem) 1rem; scroll-padding-inline: clamp(1.25rem, 5vw, 5rem); scrollbar-color: #56608c transparent; }
-.places ul:focus-visible { outline-color: var(--pale); outline-offset: -4px; }
-.places li { flex: 0 0 clamp(15rem, 24vw, 22rem); scroll-snap-align: start; font-size: var(--label); font-weight: 600; }
-.places img { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 32px; margin-bottom: 0.9rem; }
+.pets li img { height: clamp(7.5rem, 15vw, 13rem); width: 100%; object-fit: contain; margin-bottom: 1.25rem; }
 
 @media (max-width: 860px) {
   /* like the app: the scene on top, and a sheet over its lower edge */
   .hero { display: block; min-height: 0; }
-  .scene { width: 100%; aspect-ratio: auto; height: min(125vw, 50svh); min-height: 18rem; max-width: none; border-radius: 0; }
+  .scene { width: 100%; aspect-ratio: auto; --high: max(18rem, min(125vw, 50svh)); height: var(--high); max-width: none; border-radius: 0; }
+  /* the film is cut above the pet, but leaves room for the hearts and a bubble */
+  .scene video { --up: calc(-1 * clamp(0px, 55vw - 185px, 125vw - var(--high))); }
   .say { position: relative; margin-top: -32px; padding: 2rem 1.25rem 1rem; border-radius: 32px 32px 0 0; background: var(--page); gap: 1.5rem; }
   .sleep { width: 100%; }
   .wait { width: 100%; }
   .widget { grid-template-columns: 1fr; }
   .screen { gap: 1.1rem; }
-  .card div { padding: 0 5%; font-size: 0.9375rem; }
-  .card strong { font-size: 1.5rem; }
+  .says { gap: 1.1rem; }
+  .says span { padding: 0.5em 0.65em; }
+  /* two in a row, and the last one on its own */
   .pets ul { grid-template-columns: 1fr 1fr; }
+  .pets li:last-child { grid-column: 1 / -1; }
 }
+@media (max-width: 350px) { .says img { width: 3rem; } .says br { display: none; } }
 @media (prefers-reduced-motion: reduce) { .scene video { transition: none; } }
