@@ -1,20 +1,26 @@
 @import './base.css';
 
-/* ---------- hero: the scene on one side, last night's sleep on the other ---------- */
-.hero { display: grid; grid-template-columns: auto 1fr; min-height: min(100svh, 60rem); }
-.say { align-self: center; padding: 3rem clamp(1.5rem, 5vw, 5rem); display: grid; gap: clamp(2rem, 5vh, 3.5rem); justify-items: start; }
+/* ---------- hero: like the app, the scene is the top half of the screen and a sheet lies over its lower edge ---------- */
+.scene { position: relative; --high: max(23rem, 50svh + 32px); height: var(--high); overflow: hidden; background: #6f9b45; }
+/* a little larger than the scene, and cut more below than above: there the hearts and the bubble need room. landing.ts does the same sum */
+.scene img { --tall: max(1.15 * var(--high), 100vw * 520 / 1200); position: absolute; left: 50%; top: calc(0.3 * (var(--high) - var(--tall))); height: var(--tall); width: auto; max-width: none; translate: -50% 0; }
+.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene canvas { opacity: 0; }
+.scene canvas.on { opacity: 1; }
+.scene video { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.say { position: relative; margin-top: -32px; padding: clamp(2rem, 5vh, 3.5rem) max(1.25rem, 50vw - 36rem) 1rem; border-radius: 32px 32px 0 0; background: var(--page); display: grid; grid-template-columns: 1fr minmax(0, 28rem); gap: 1.75rem clamp(2rem, 6vw, 6rem); align-items: start; }
 .say h1 { font-size: var(--big); max-width: 8.5em; }
-.scene { position: relative; aspect-ratio: 4 / 5; height: min(100svh, 60rem); max-width: 56vw; overflow: hidden; border-radius: 0 48px 48px 0; background: #4f8f52; }
-.scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--up, 0px); opacity: 0; transition: opacity 0.35s; }
-.scene video.on { opacity: 1; }
+.sleep { grid-column: 2; grid-row: 1 / 3; }
 
-.mood { position: absolute; top: 5.5%; left: 50%; translate: -50% 0; padding: 0.7rem 1.4rem 0.85rem; border-radius: 24px; text-align: center; background: rgb(255 250 240 / 0.62); backdrop-filter: blur(14px) saturate(1.5); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55); }
+.mood { position: absolute; top: 1.25rem; left: 50%; translate: -50% 0; z-index: 1; padding: 0.7rem 1.4rem 0.85rem; border-radius: 24px; text-align: center; background: rgb(255 250 240 / 0.62); backdrop-filter: blur(14px) saturate(1.5); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55); }
 .mood b { display: block; font-size: var(--label); font-weight: 600; line-height: 1.3; }
 .hearts { display: flex; gap: 5px; margin-top: 4px; }
 .hearts svg { width: 28px; height: 28px; overflow: visible; }
 
 /* landing.ts keeps it over the pet's head; --tail is where the head is along its lower edge */
-.bubble { position: absolute; left: 0; top: 0; width: max-content; max-width: min(20rem, 100% - 24px); padding: 0.7rem 1.1rem; border-radius: 20px; background: var(--card); font: 700 var(--label)/1.3 'Shantell Sans', cursive; text-align: center; text-wrap: balance; will-change: transform; }
+.bubble { position: absolute; left: 0; top: 0; max-width: calc(100% - 24px); padding: 0.7rem 0; border-radius: 20px; background: var(--card); font: 700 var(--label)/1.3 'Shantell Sans', cursive; will-change: transform; }
+/* one bubble: landing.ts swaps the words and lets its width follow */
+.bubble span { display: block; width: max-content; padding: 0 1.1rem; margin: 0 auto; }
 .bubble::after { content: ''; position: absolute; left: var(--tail, 50%); bottom: -9px; margin-left: -10px; border: 10px solid transparent; border-top-color: var(--card); border-bottom: 0; }
 
 /* the app's own sleep card. All of it can be dragged, not only the handle */
@@ -82,12 +88,8 @@ section { padding: clamp(4.5rem, 10vw, 9rem) clamp(1.25rem, 5vw, 5rem); }
 .pets li img { height: clamp(7.5rem, 15vw, 13rem); width: 100%; object-fit: contain; margin-bottom: 1.25rem; }
 
 @media (max-width: 860px) {
-  /* like the app: the scene on top, and a sheet over its lower edge */
-  .hero { display: block; min-height: 0; }
-  .scene { width: 100%; aspect-ratio: auto; --high: max(18rem, min(125vw, 50svh)); height: var(--high); max-width: none; border-radius: 0; }
-  /* the film is cut above the pet, but leaves room for the hearts and a bubble */
-  .scene video { --up: calc(-1 * clamp(0px, 55vw - 185px, 125vw - var(--high))); }
-  .say { position: relative; margin-top: -32px; padding: 2rem 1.25rem 1rem; border-radius: 32px 32px 0 0; background: var(--page); gap: 1.5rem; }
+  .say { grid-template-columns: minmax(0, 1fr); padding: 1.5rem 1.25rem 1rem; gap: 1.1rem; }
+  .sleep { grid-column: 1; grid-row: auto; }
   .sleep { width: 100%; }
   .wait { width: 100%; }
   .widget { grid-template-columns: 1fr; }
@@ -99,4 +101,3 @@ section { padding: clamp(4.5rem, 10vw, 9rem) clamp(1.25rem, 5vw, 5rem); }
   .pets li:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 350px) { .says img { width: 3rem; } .says br { display: none; } }
-@media (prefers-reduced-motion: reduce) { .scene video { transition: none; } }
