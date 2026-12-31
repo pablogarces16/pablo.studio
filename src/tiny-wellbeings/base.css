@@ -1,5 +1,5 @@
-@font-face { font-family: 'Fredoka'; src: url('/tiny-companion/fredoka.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
-@font-face { font-family: 'Shantell Sans'; src: url('/tiny-companion/shantell-sans.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: 'Fredoka'; src: url('/tiny-wellbeings/fredoka.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Shantell Sans'; src: url('/tiny-wellbeings/shantell-sans.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
 
 :root {
   color-scheme: light;

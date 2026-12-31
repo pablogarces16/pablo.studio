@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Tiny Wellbeings: a pet that feels your day</title>
+    <meta name="description" content="An iPhone pet that lives off your real sleep and steps. Coming soon to the App Store." />
+    <link rel="canonical" href="https://pablo.studio/tiny-wellbeings" />
+    <link rel="icon" type="image/png" href="/tiny-wellbeings/icon.png" />
+    <link rel="apple-touch-icon" href="/tiny-wellbeings/icon.png" />
+    <link rel="preload" href="/tiny-wellbeings/fredoka.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pablo.studio/tiny-wellbeings" />
+    <meta property="og:title" content="Tiny Wellbeings" />
+    <meta property="og:description" content="A pet that feels your day." />
+    <meta property="og:image" content="https://pablo.studio/tiny-wellbeings/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" src="/src/tiny-wellbeings/landing.ts"></script>
+    <link rel="stylesheet" href="/src/tiny-wellbeings/landing.css" />
+  </head>
+  <body>
+    <main>
+      <div class="hero">
+        <div class="scene">
+          <video class="on" data-mood="thriving" src="/tiny-wellbeings/thriving.mp4" poster="/tiny-wellbeings/thriving.webp" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <video data-mood="content" src="/tiny-wellbeings/content.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <video data-mood="tired" src="/tiny-wellbeings/tired.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <div class="mood"><b id="mood">Thriving</b><span class="hearts" id="hearts" role="img" data-hearts="5"></span></div>
+          <div class="bubble" id="bubble">I feel enormous.</div>
+        </div>
+        <div class="say">
+          <h1>A pet that feels your day</h1>
+          <div class="sleep" id="card">
+            <label for="sleep">Drag to see how sleep affects <span>Puddle</span></label>
+            <div class="now" aria-hidden="true"><b id="hours">8h 00</b> asleep</div>
+            <div class="slide">
+              <input id="sleep" type="range" min="3" max="9" step="0.05" value="8" />
+              <svg class="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9.5V4a2 2 0 0 0-4 0v11l-1.76-1.76a2 2 0 0 0-2.83 2.82l3.6 3.6C6.5 21.14 8.2 22 12 22h2a8 8 0 0 0 8-8v-3a2 2 0 0 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z" /><path d="M10 9v3M14 10v2M18 11v1.5" /></svg>
+            </div>
+          </div>
+          <p class="soon">Coming soon to the App Store</p>
+        </div>
+      </div>
+
+      <section class="widget">
+        <h2><span>Nothing to feed. </span><span>Nothing to log. </span><span>Always on your Home Screen.</span></h2>
+        <div class="screen" role="img" aria-label="The Tiny Wellbeings widget on a Home Screen: Puddle the pond sheep by the campfire, four and a half hearts, content, 6 hours 45 asleep, 3,849 steps">
+          <div class="card" aria-hidden="true">
+            <img src="/tiny-wellbeings/place-camp.webp" alt="" width="720" height="900" loading="lazy" />
+            <div><strong>Puddle</strong><span class="hearts" data-hearts="4.5"></span>Content<br />6h 45 asleep<br />3,849 steps</div>
+          </div>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </section>
+
+      <section class="pets">
+        <h2>Choose your pet</h2>
+        <ul>
+          <li><img src="/tiny-wellbeings/pond-sheep.webp" alt="" loading="lazy" />Pond sheep</li>
+          <li><img src="/tiny-wellbeings/clover-bunny.webp" alt="" loading="lazy" />Clover bunny</li>
+          <li><img src="/tiny-wellbeings/quilt-bear.webp" alt="" loading="lazy" />Quilt bear</li>
+          <li><img src="/tiny-wellbeings/crab-cake.webp" alt="" loading="lazy" />Crab cake</li>
+        </ul>
+      </section>
+
+      <section class="places">
+        <h2>Seven places to live</h2>
+        <ul tabindex="0" aria-label="Places">
+          <li><img src="/tiny-wellbeings/place-camp.webp" alt="The pond sheep on a blanket by a campfire" width="720" height="900" loading="lazy" />Campfire</li>
+          <li><img src="/tiny-wellbeings/place-garden.webp" alt="The clover bunny waving outside a flowerpot house" width="720" height="900" loading="lazy" />Flowerpot garden</li>
+          <li><img src="/tiny-wellbeings/place-tide.webp" alt="The crab cake jumping on a beach towel by a lighthouse" width="720" height="900" loading="lazy" />Low tide</li>
+          <li><img src="/tiny-wellbeings/place-spring.webp" alt="The quilt bear by a hot spring on a snowy night" width="720" height="900" loading="lazy" />Hot spring</li>
+          <li><img src="/tiny-wellbeings/place-laundry.webp" alt="The clover bunny in a pink laundromat" width="720" height="900" loading="lazy" />Laundromat</li>
+          <li><img src="/tiny-wellbeings/place-train.webp" alt="The quilt bear in a sleeper train at dusk" width="720" height="900" loading="lazy" />Sleeper train</li>
+          <li><img src="/tiny-wellbeings/place-moon.webp" alt="The pond sheep on the moon, with Earth in the sky" width="720" height="900" loading="lazy" />Little moon</li>
+        </ul>
+      </section>
+    </main>
+    <footer class="foot">
+      <a class="home" href="/tiny-wellbeings"><img src="/tiny-wellbeings/icon.png" alt="" width="40" height="40" />Tiny Wellbeings</a>
+      <a class="by" href="https://www.instagram.com/warriorofsass/" target="_blank" rel="noopener"><img src="/tiny-wellbeings/gaby.webp" alt="" width="40" height="40" loading="lazy" /><span>Pet concepts by <u>Gaby Garces</u></span></a>
+      <a href="/tiny-wellbeings/privacy">Privacy</a>
+      <a href="/tiny-wellbeings/terms">Terms</a>
+      <a href="mailto:pablogarcesee@gmail.com">Contact</a>
+    </footer>
+  </body>
+</html>
