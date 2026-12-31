@@ -17,9 +17,9 @@ export default defineConfig({
       // Tiny Wellbeings's pages are plain HTML, apart from the portfolio app
       input: {
         main: page('./index.html'),
-        tinyWellbeings: page('./tiny-wellbeings/index.html'),
-        tinyWellbeingsPrivacy: page('./tiny-wellbeings/privacy/index.html'),
-        tinyWellbeingsTerms: page('./tiny-wellbeings/terms/index.html'),
+        wellbeings: page('./wellbeings/index.html'),
+        wellbeingsPrivacy: page('./wellbeings/privacy/index.html'),
+        wellbeingsTerms: page('./wellbeings/terms/index.html'),
       },
     },
   },

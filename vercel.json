@@ -1,6 +1,12 @@
 {
   "redirects": [
-    { "source": "/tiny-companion", "destination": "/tiny-wellbeings", "permanent": true },
-    { "source": "/tiny-companion/:path*", "destination": "/tiny-wellbeings/:path*", "permanent": true }
+    { "source": "/tiny-wellbeings", "destination": "/wellbeings", "permanent": true },
+    { "source": "/tiny-wellbeings/:path*", "destination": "/wellbeings/:path*", "permanent": true },
+    { "source": "/tiny-companion", "destination": "/wellbeings", "permanent": true },
+    { "source": "/tiny-companion/:path*", "destination": "/wellbeings/:path*", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/Wellbeings", "destination": "/wellbeings/index.html" },
+    { "source": "/Wellbeings/:page(privacy|terms)", "destination": "/wellbeings/:page/index.html" }
   ]
 }
