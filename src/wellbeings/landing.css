@@ -4,7 +4,7 @@
 .hero { display: grid; grid-template-columns: 1fr 1fr; }
 /* --zoom: how much taller than the scene its picture is. landing.ts does the same sum */
 .scene { position: relative; --zoom: 1; --across: 50vw; --high: clamp(36rem, 100svh, 60rem); height: var(--high); overflow: hidden; border-radius: 0 48px 48px 0; background: #6f9b45; }
-.scene img { --tall: max(var(--zoom) * var(--high), var(--across) * 520 / 1200); position: absolute; left: 50%; top: calc(0.3 * (var(--high) - var(--tall))); height: var(--tall); width: auto; max-width: none; translate: -50% 0; }
+.scene img { --tall: max(var(--zoom) * var(--high), var(--across) * 520 / 720); position: absolute; left: 50%; top: calc(0.3 * (var(--high) - var(--tall))); height: var(--tall); width: auto; max-width: none; translate: -50% 0; }
 .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .scene canvas.on { opacity: 1; }
 .scene video { position: absolute; width: 1px; height: 1px; opacity: 0; }
@@ -26,8 +26,7 @@
 @property --nudge { syntax: '<length>'; inherits: true; initial-value: 0px; }
 .sleep { --bg: #c7b8f0; --deep: #55429a; --tint: #e4dbfa; --knob: 56px; width: min(100%, 28rem); padding: 1.4rem 1.5rem 1.25rem; border-radius: 32px; background: var(--bg); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .sleep.held, .sleep.held * { cursor: grabbing; }
-.sleep label { display: block; text-wrap: balance; font-size: var(--label); font-weight: 600; line-height: 1.3; cursor: inherit; }
-.sleep label span { font-family: 'Shantell Sans', cursive; font-weight: 700; }
+.sleep label { display: block; text-wrap: balance; font-size: var(--sub); font-weight: 600; line-height: 1.2; cursor: inherit; }
 .now { display: flex; justify-content: space-between; align-items: baseline; margin: 0.9rem 0 0.4rem; font-size: var(--label); font-weight: 600; }
 .now b { font-weight: 600; font-size: var(--title); line-height: 1.15; font-variant-numeric: tabular-nums; }
 .slide { --end: calc(var(--knob) / 2 + (100% - var(--knob)) * var(--v, 0.833) + var(--nudge)); position: relative; }

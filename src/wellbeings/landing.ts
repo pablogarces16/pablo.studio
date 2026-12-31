@@ -58,11 +58,11 @@ function show() {
   }
 }
 
-// ---------- the scene: one film with the island on top and, below it, the pet in 14 small steps from tired to thriving, all in time with each other.
-// The slider only says which step is shown, so it is always the same pet, and nothing round it changes ----------
+// ---------- the scene: one film with the island on top and, below it, the pet in 24 poses from tired to thriving, all in time with each other.
+// The slider only says which step is shown, so it is always the same pet, and nothing round it changes. Two poses are never blended: that looks like a ghost ----------
 const film = get<HTMLVideoElement>('film'), stage = get<HTMLCanvasElement>('stage'), pen = stage.getContext('2d', { alpha: false })!
-const WIDE = 1200, TALL = 520, SHARP = 2 // the island in its own units, and how many dots of the film each has
-const PET = { x: 500, y: 176, w: 200, h: 170, row: 6 }, COUNT = heads.length, REST = 9, BACK = 196 // where the top of its back is, which the bubble leaves free; the step in which it feels neither good nor bad
+const WIDE = 720, TALL = 520, SHARP = 2.5 // the island in its own units, and how many dots of the film each has
+const PET = { x: 272, y: 182, w: 180, h: 160, row: 4 }, COUNT = heads.length, REST = 16, BACK = 192 // where the top of its back is, which the bubble leaves free; the step in which it feels neither good nor bad
 const stepAt = (h: number) => (h < 6.5 ? Math.max(0, h - 3.5) * (REST / 3) : REST + Math.min(1, (h - 6.5) / 1.5) * (COUNT - 1 - REST))
 const cut = document.createElement('canvas'), knife = cut.getContext('2d')!, soft = document.createElement('canvas')
 cut.width = soft.width = PET.w * SHARP
@@ -86,19 +86,13 @@ function measure() {
 }
 function paint(s: NonNullable<typeof size>) {
   if (!from) return
-  const a = Math.floor(step), f = step - a, now = `${from === film ? film.currentTime : 0} ${step.toFixed(3)}`
+  const n = Math.round(step), now = `${from === film ? film.currentTime : 0} ${n}`
   if (now === drawn) return
   drawn = now
-  const d = stage.width / s.W, piece = (n: number) => knife.drawImage(from!, (n % PET.row) * cut.width, TALL * SHARP + Math.floor(n / PET.row) * cut.height, cut.width, cut.height, 0, 0, cut.width, cut.height)
+  const d = stage.width / s.W
   pen.drawImage(from, 0, 0, WIDE * SHARP, TALL * SHARP, s.left * d, s.up * d, WIDE * s.k * d, TALL * s.k * d)
   knife.globalCompositeOperation = 'copy'
-  piece(a)
-  if (f > 0.01) {
-    knife.globalCompositeOperation = 'source-over'
-    knife.globalAlpha = f
-    piece(a + 1)
-    knife.globalAlpha = 1
-  }
+  knife.drawImage(from, (n % PET.row) * cut.width, TALL * SHARP + Math.floor(n / PET.row) * cut.height, cut.width, cut.height, 0, 0, cut.width, cut.height)
   knife.globalCompositeOperation = 'destination-in'
   knife.drawImage(soft, 0, 0)
   pen.drawImage(cut, (s.left + PET.x * s.k) * d, (s.up + PET.y * s.k) * d, PET.w * s.k * d, PET.h * s.k * d)
@@ -141,7 +135,7 @@ function follow(now: number) {
   requestAnimationFrame(follow)
   if (!seen && before) return
   size ??= measure()
-  const s = size, slow = (ms: number) => (!before || calm.matches ? 1 : 1 - Math.exp(-Math.min(100, now - before) / ms)), goal = Math.round(stepAt(Number(slider.value))) // it only blends two steps on the way
+  const s = size, slow = (ms: number) => (!before || calm.matches ? 1 : 1 - Math.exp(-Math.min(100, now - before) / ms)), goal = Math.round(stepAt(Number(slider.value)))
   step += (goal - step) * slow(110)
   if (Math.abs(goal - step) < 0.004) step = goal
   paint(s)
