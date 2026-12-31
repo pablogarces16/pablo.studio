@@ -181,9 +181,35 @@ if (!calm.matches) demo(2)
 const rest = () => {
   for (const v of films) {
     if (v.poster) continue
-    v.poster = `/tiny-wellbeings/${v.dataset.mood}.webp`
+    v.poster = `/wellbeings/${v.dataset.mood}.webp`
     if (!calm.matches) v.preload = 'auto'
   }
 }
 if (document.readyState === 'complete') rest()
 else addEventListener('load', rest)
+
+// ---------- the waitlist: only the address goes to Supabase. The key is public and can add an address, never read one ----------
+const wait = get<HTMLFormElement>('wait'), email = get<HTMLInputElement>('email'), told = get('told'), join = wait.querySelector('button')!
+wait.addEventListener('submit', async (e) => {
+  e.preventDefault()
+  join.disabled = true
+  told.textContent = ''
+  try {
+    const answer = await fetch('https://pwgzfnpmddeajmufdgjm.supabase.co/rest/v1/rpc/join_waitlist', {
+      method: 'POST',
+      headers: { apikey: 'sb_publishable_CjmcSRo1KDQZcuuxhisRZQ__NZNFG8f', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.value }),
+      signal: AbortSignal.timeout(15000),
+    })
+    if (answer.ok) {
+      wait.classList.add('done')
+      told.textContent = 'You’re on the list!'
+    } else {
+      const { code } = await answer.json().catch(() => ({ code: '' }))
+      told.textContent = code === '23514' ? 'Is that email right?' : 'That didn’t work. Please try again.' // 23514: the database says it is no address
+    }
+  } catch {
+    told.textContent = 'That didn’t work. Please try again.'
+  }
+  join.disabled = false
+})
