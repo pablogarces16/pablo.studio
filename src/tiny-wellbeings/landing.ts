@@ -181,7 +181,7 @@ if (!calm.matches) demo(2)
 const rest = () => {
   for (const v of films) {
     if (v.poster) continue
-    v.poster = `/tiny-companion/${v.dataset.mood}.webp`
+    v.poster = `/tiny-wellbeings/${v.dataset.mood}.webp`
     if (!calm.matches) v.preload = 'auto'
   }
 }

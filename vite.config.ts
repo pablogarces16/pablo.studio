@@ -14,12 +14,12 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      // Tiny Companion's pages are plain HTML, apart from the portfolio app
+      // Tiny Wellbeings's pages are plain HTML, apart from the portfolio app
       input: {
         main: page('./index.html'),
-        tinyCompanion: page('./tiny-companion/index.html'),
-        tinyCompanionPrivacy: page('./tiny-companion/privacy/index.html'),
-        tinyCompanionTerms: page('./tiny-companion/terms/index.html'),
+        tinyWellbeings: page('./tiny-wellbeings/index.html'),
+        tinyWellbeingsPrivacy: page('./tiny-wellbeings/privacy/index.html'),
+        tinyWellbeingsTerms: page('./tiny-wellbeings/terms/index.html'),
       },
     },
   },

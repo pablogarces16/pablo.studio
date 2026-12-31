@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/tiny-companion", "destination": "/tiny-wellbeings", "permanent": true },
+    { "source": "/tiny-companion/:path*", "destination": "/tiny-wellbeings/:path*", "permanent": true }
+  ]
+}
