@@ -1,9 +1,7 @@
 import './landing.css'
-import heads from './head.json' // where the top of the pet's head is in each picture of each film, from 0 to 1
+import heads from './head.json' // where the top of the pet's head is, for each of its steps and each picture of the film
 
-type Mood = keyof typeof heads
-const MOODS: Record<Mood, string> = { tired: 'Tired', content: 'Content', thriving: 'Thriving' }
-const moodAt = (h: number): Mood => (h < 5 ? 'tired' : h < 7.5 ? 'content' : 'thriving')
+const moodAt = (h: number) => (h < 5 ? 'Tired' : h < 7.5 ? 'Content' : 'Thriving')
 const heartsAt = (h: number) => Math.min(5, Math.round((46 + (h - 3) * 9.8) / 10) / 2)
 
 // The app's words for a night like that: up to and including so many hours, then lines that take turns.
@@ -32,19 +30,12 @@ document.querySelectorAll<HTMLElement>('.hearts').forEach(setHearts)
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const slider = get<HTMLInputElement>('sleep'), card = get('card'), value = get('hours'), mood = get('mood'), row = get('hearts'), bubble = get('bubble')
-const scene = document.querySelector<HTMLElement>('.scene')!, slide = slider.parentElement!, panel = row.parentElement!
-const films = [...document.querySelectorAll<HTMLVideoElement>('.scene video')]
+const words = bubble.querySelector('span')!, scene = document.querySelector<HTMLElement>('.scene')!, slide = slider.parentElement!, panel = row.parentElement!
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const MIN = Number(slider.min), MAX = Number(slider.max)
-let film = films[0]!, hours = '', said = 4
+let hours = '', said = 4
 const turn = [0, 0, 0, 0, 1] // the page opens on the first line of the last
 
-function run() {
-  for (const v of films) {
-    if (v === film && !calm.matches) v.play().catch(() => {}) // without autoplay its first picture stays
-    else v.pause()
-  }
-}
 function show() {
   const exact = Number(slider.value), h = Math.round(exact * 4) / 4, m = moodAt(h)
   slide.style.setProperty('--v', String((exact - MIN) / (MAX - MIN)))
@@ -52,54 +43,124 @@ function show() {
   if (text === hours) return
   hours = text
   value.textContent = text
-  slider.setAttribute('aria-valuetext', `${text}, ${MOODS[m]}`)
+  slider.setAttribute('aria-valuetext', `${text}, ${m}`)
   const n = String(heartsAt(h))
   if (row.dataset.hearts !== n) {
     row.dataset.hearts = n
     setHearts(row)
   }
-  mood.textContent = MOODS[m]
+  mood.textContent = m
   const at = LINES.findIndex(([top]) => h <= top)
   if (at !== said) {
     said = at
     const [, ...lines] = LINES[at]!
-    bubble.textContent = lines[turn[at]!++ % lines.length]!
-    size = null
-  }
-  if (film.dataset.mood !== m) {
-    film = films.find((v) => v.dataset.mood === m)!
-    for (const v of films) v.classList.toggle('on', v === film)
-    run()
+    words.textContent = lines[turn[at]!++ % lines.length]!
   }
 }
 
-// ---------- the bubble stays over the pet's head ----------
-let size: { w: number; h: number; W: number; H: number; up: number; top: number } | null = null
-let x = 0, y = 0, before = 0
+// ---------- the scene: one film with the island on top and, below it, the pet in 14 small steps from tired to thriving, all in time with each other.
+// The slider only says which step is shown, so it is always the same pet, and nothing round it changes ----------
+const film = get<HTMLVideoElement>('film'), stage = get<HTMLCanvasElement>('stage'), pen = stage.getContext('2d', { alpha: false })!
+const WIDE = 1200, TALL = 520, SHARP = 2 // the island in its own units, and how many dots of the film each has
+const PET = { x: 500, y: 176, w: 200, h: 170, row: 6 }, COUNT = heads.length, REST = 9, BACK = 196 // where the top of its back is, which the bubble leaves free; the step in which it feels neither good nor bad
+const stepAt = (h: number) => (h < 6.5 ? Math.max(0, h - 3.5) * (REST / 3) : REST + Math.min(1, (h - 6.5) / 1.5) * (COUNT - 1 - REST))
+const cut = document.createElement('canvas'), knife = cut.getContext('2d')!, soft = document.createElement('canvas')
+cut.width = soft.width = PET.w * SHARP
+cut.height = soft.height = PET.h * SHARP
+{
+  // the pet's piece fades out over its last few dots, where it is the same as the island under it
+  const c = soft.getContext('2d')!, b = 16
+  for (let i = 0; i < b; i++) {
+    c.globalAlpha = 1 / (b - i)
+    c.fillRect(i, i, soft.width - 2 * i, soft.height - 2 * i)
+  }
+}
+let from: HTMLVideoElement | HTMLImageElement | null = null, seen = true, step = stepAt(Number(slider.value)), drawn = ''
+let size: { W: number; H: number; k: number; left: number; up: number; top: number } | null = null
+function measure() {
+  const W = scene.clientWidth, H = scene.clientHeight, k = Math.max(W / WIDE, (1.15 * H) / TALL), d = Math.min(2, devicePixelRatio || 1) // the same as for the still in landing.css
+  stage.width = Math.round(W * d)
+  stage.height = Math.round(H * d)
+  drawn = ''
+  return { W, H, k, left: (W - WIDE * k) / 2, up: 0.3 * (H - TALL * k), top: panel.offsetTop + panel.offsetHeight + 8 }
+}
+function paint(s: NonNullable<typeof size>) {
+  if (!from) return
+  const a = Math.floor(step), f = step - a, now = `${from === film ? film.currentTime : 0} ${step.toFixed(3)}`
+  if (now === drawn) return
+  drawn = now
+  const d = stage.width / s.W, piece = (n: number) => knife.drawImage(from!, (n % PET.row) * cut.width, TALL * SHARP + Math.floor(n / PET.row) * cut.height, cut.width, cut.height, 0, 0, cut.width, cut.height)
+  pen.drawImage(from, 0, 0, WIDE * SHARP, TALL * SHARP, s.left * d, s.up * d, WIDE * s.k * d, TALL * s.k * d)
+  knife.globalCompositeOperation = 'copy'
+  piece(a)
+  if (f > 0.01) {
+    knife.globalCompositeOperation = 'source-over'
+    knife.globalAlpha = f
+    piece(a + 1)
+    knife.globalAlpha = 1
+  }
+  knife.globalCompositeOperation = 'destination-in'
+  knife.drawImage(soft, 0, 0)
+  pen.drawImage(cut, (s.left + PET.x * s.k) * d, (s.up + PET.y * s.k) * d, PET.w * s.k * d, PET.h * s.k * d)
+}
+/** Without a moving film (somebody wants less motion, or the phone saves power) its first picture does, and the slider still works. */
+function hold() {
+  if (from) return
+  const i = new Image()
+  i.onload = () => {
+    if (from) return
+    from = i
+    begin()
+  }
+  i.src = '/wellbeings/top.webp'
+}
+function run() {
+  if (calm.matches || !seen) film.pause()
+  else film.play().catch(hold)
+  if (calm.matches) hold()
+}
+film.addEventListener('playing', () => {
+  from = film
+  begin()
+})
+film.addEventListener('error', hold)
+document.addEventListener('visibilitychange', () => document.hidden || run())
+new IntersectionObserver(([e]) => {
+  seen = e!.isIntersecting
+  run()
+}).observe(scene)
 new ResizeObserver(() => (size = null)).observe(scene)
-document.fonts.ready.then(() => (size = null))
+document.fonts.ready.then(() => {
+  size = null
+  wide = 0
+})
+
+// ---------- one bubble, which stays over the pet's head and grows and shrinks with its words ----------
+let x = 0, y = 0, wide = 0, before = 0
 function follow(now: number) {
   requestAnimationFrame(follow)
-  const jump = !before || calm.matches
-  size ??= { w: bubble.offsetWidth, h: bubble.offsetHeight, W: scene.clientWidth, H: scene.clientHeight, up: parseFloat(getComputedStyle(film).objectPosition.split(' ')[1]!) || 0, top: panel.offsetTop + panel.offsetHeight + 8 }
-  const { w, h, W, H, up, top } = size
-  const path = heads[film.dataset.mood as Mood] as [number, number][], [hx, hy] = path[Math.min(path.length - 1, Math.floor(film.currentTime * 24))]!
-  const fw = Math.max(W, H * 0.8), fh = fw * 1.25 // the film fills the scene, cut as in landing.css
-  const tx = (W - fw) * 0.5 + hx * fw, ty = up + hy * fh
-  const k = jump ? 1 : 1 - Math.exp(-Math.min(100, now - before) / 70)
+  if (!seen && before) return
+  size ??= measure()
+  const s = size, slow = (ms: number) => (!before || calm.matches ? 1 : 1 - Math.exp(-Math.min(100, now - before) / ms)), goal = Math.round(stepAt(Number(slider.value))) // it only blends two steps on the way
+  step += (goal - step) * slow(110)
+  if (Math.abs(goal - step) < 0.004) step = goal
+  paint(s)
+  const n = from === film ? Math.floor(film.currentTime * 24) % heads[0]!.length : 0, a = heads[Math.floor(step)]![n]!, b = heads[Math.ceil(step)]![n]!, f = step % 1
+  const tx = s.left + (a[0]! + (b[0]! - a[0]!) * f) * s.k, ty = s.up + Math.min(BACK, a[1]! + (b[1]! - a[1]!) * f) * s.k, need = words.offsetWidth
+  x += (tx - x) * slow(70)
+  y += (ty - y) * slow(70)
+  wide = wide ? wide + (need - wide) * slow(70) : need
   before = now
-  x += (tx - x) * k
-  y += (ty - y) * k
-  const left = Math.max(12, Math.min(W - w - 12, x - w / 2))
-  bubble.style.transform = `translate(${left.toFixed(1)}px, ${Math.max(top, y - h - 18).toFixed(1)}px)`
-  bubble.style.setProperty('--tail', `${Math.max(26, Math.min(w - 26, x - left)).toFixed(1)}px`)
+  const left = Math.max(12, Math.min(s.W - wide - 12, x - wide / 2))
+  bubble.style.width = `${wide.toFixed(1)}px`
+  bubble.style.transform = `translate(${left.toFixed(1)}px, ${Math.max(s.top, y - bubble.offsetHeight - 14).toFixed(1)}px)`
+  bubble.style.setProperty('--tail', `${Math.max(26, Math.min(wide - 26, x - left)).toFixed(1)}px`)
 }
-requestAnimationFrame(follow)
 
 // ---------- it drags itself down and up again, until somebody takes over ----------
 const HIGH = 8, LOW = 3.5
 const STEPS: [number, number][] = [[HIGH, 1100], [LOW, 1500], [LOW, 2400], [HIGH, 1500], [HIGH, 1700]] // to here, in so many milliseconds
-let playing = 0
+let playing = 0, taken = false
 function demo(rounds: number) {
   let i = 0, from = HIGH, spent = 0, last = 0
   card.classList.add('showing')
@@ -123,6 +184,7 @@ function demo(rounds: number) {
   playing = requestAnimationFrame(tick)
 }
 function takeOver() {
+  taken = true
   cancelAnimationFrame(playing)
   card.classList.remove('showing', 'waiting')
 }
@@ -173,20 +235,18 @@ calm.addEventListener('change', () => {
   run()
 })
 slider.value = String(HIGH)
+step = Math.round(stepAt(HIGH))
 show()
 run()
-if (!calm.matches) demo(2)
-
-// the other two days come once the first one is there
-const rest = () => {
-  for (const v of films) {
-    if (v.poster) continue
-    v.poster = `/wellbeings/${v.dataset.mood}.webp`
-    if (!calm.matches) v.preload = 'auto'
-  }
+requestAnimationFrame(follow)
+let begun = false
+/** Once there is a pet that can move, the slider shows how. */
+function begin() {
+  if (begun) return
+  begun = true
+  stage.classList.add('on')
+  if (!calm.matches && !taken) demo(2)
 }
-if (document.readyState === 'complete') rest()
-else addEventListener('load', rest)
 
 // ---------- the waitlist: only the address goes to Supabase. The key is public and can add an address, never read one ----------
 const wait = get<HTMLFormElement>('wait'), email = get<HTMLInputElement>('email'), told = get('told'), join = wait.querySelector('button')!
